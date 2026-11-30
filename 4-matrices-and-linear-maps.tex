@@ -1,6 +1,6 @@
 \section{Matrices and Linear Maps}
 
-Let \(V, W\) be linear maps. Define the set
+Let \(V, W\) be vector spaces. Define the set
 \[
     \linearmap\pqty{V, W} = \set{\functiondomain{\alpha}{V}{W}}{\alpha \text{ is a linear map}}
 \]
@@ -33,7 +33,7 @@ Suppose onwards that \(V\) and \(W\) are finite-dimensional, with \(\dim \pqty{V
     where \(E_{r, s} = \pqty{\kronecker_{r, i}, \kronecker_{s, j}}\)
 \end{notation}
 
-Since \(V\) and \(W\) are finite dimensional, let \(\basis = \set{\vb{v}_1, \ldots, \vb{v}_n}\) and \(\mathcal{C} = \set{\vb{w}_1, \ldots, \vb{w}_m}\). Then given a linear map \(\alpha \in \linearmap\pqty{V, W}\), we may apply \(\alpha\) to the basis vectors \(\vb{v}_j\) to get linear combinations of \(\vb{w}_i\)
+Since \(V\) and \(W\) are finite-dimensional, let \(\basis = \set{\vb{v}_1, \ldots, \vb{v}_n}\) and \(\mathcal{C} = \set{\vb{w}_1, \ldots, \vb{w}_m}\). Then given a linear map \(\alpha \in \linearmap\pqty{V, W}\), we may apply \(\alpha\) to the basis vectors \(\vb{v}_j\) to get linear combinations of \(\vb{w}_i\)
 \begin{align*}
     \alpha\pqty{\vb{v}_1} &= a_{1, 1} \vb{w}_1 + a_{2, 1} \vb{w}_2 + \cdots + a_{m, 1} \vb{w}_m, \\
     \alpha\pqty{\vb{v}_2} &= a_{1, 2} \vb{w}_1 + a_{2, 2} \vb{w}_2 + \cdots + a_{m, 2} \vb{w}_m, \\
@@ -74,7 +74,7 @@ for all \(\vb{V} \in V\).
         \]
         is indeed the standard multiplication of the matrix and the basis coordinate vector.
     
-        \item \textbf{Uniqueness with Coordinate Vectors}. By definition, \(\bqty{\vb{v_i}}_{\basis} = \vb{e}_i\) gives the standard basis vectors, so for \(A \in \matrixset_{m \times n} \pqty{\FF}\), we have
+        \item \textbf{Uniqueness with Coordinate Vectors}. By definition, \(\bqty{\vb{v}_i}_{\basis} = \vb{e}_i\) gives the standard basis vectors, so for \(A \in \matrixset_{m \times n} \pqty{\FF}\), we have
         \[
             A \bqty{\vb{v}_i}_{\mathcal{B}} = A \vb{e}_i = i\text{-th column of }A.
         \]
@@ -88,7 +88,7 @@ for all \(\vb{V} \in V\).
         \end{align*}
         and this holds for all \(i\), so \(A = \bqty{\alpha}_{\mathcal{C}}^{\basis}\).
     
-        \item \textbf{Linearity.} For \(\alpha, \beta \in \linearmap\pqty{V, W}\) and \(\lambda \in \FF\), we can compare the matrices \(\bqty{\alpha}_{\mathcal{C}}^{\basis} + \lambda \bqty{\alpha}_{\mathcal{C}}^{\basis}\) with \(\bqty{\alpha + \lambda \beta}_{\mathcal{C}}^{\basis}\). For \(\vb{v} \in V\), we have
+        \item \textbf{Linearity.} For \(\alpha, \beta \in \linearmap\pqty{V, W}\) and \(\lambda \in \FF\), we can compare the matrices \(\bqty{\alpha}_{\mathcal{C}}^{\basis} + \lambda \bqty{\beta}_{\mathcal{C}}^{\basis}\) with \(\bqty{\alpha + \lambda \beta}_{\mathcal{C}}^{\basis}\). For \(\vb{v} \in V\), we have
         \begin{align*}
             \pqty{\bqty{\alpha}_{\mathcal{C}}^{\basis} + \lambda \bqty{\beta}_{\mathcal{C}}^{\basis}} \bqty{\vb{v}}_{\basis} &= \bqty{\alpha \pqty{\vb{v}}}_{\mathcal{C}} + \lambda \bqty{\beta\pqty{\vb{v}}}_{\mathcal{C}} \\
             &= \bqty{\alpha \pqty{\vb{v}} + \lambda \beta \pqty{\vb{v}}}_{\mathcal{C}} \\
@@ -103,9 +103,9 @@ for all \(\vb{V} \in V\).
         \]
         and by \autoref{prop:linear-map-is-determined-by-basis} (Uniqueness of Linear Extensions), we have \(\alpha = \beta\).
 
-        \item \textbf{Surjectivity.} Given \(A \in \matrixset_{m \times n} \pqty{\FF}\), let \(\alpha in \linearmap\pqty{V, W}\) be the linear extension of
+        \item \textbf{Surjectivity.} Given \(A \in \matrixset_{m \times n} \pqty{\FF}\), let \(\alpha \in \linearmap\pqty{V, W}\) be the linear extension of
         \[
-            \alpha\pqty{\vb{v}_j} = \sum_{i = 1}^{m} a_{i, j} \vb{w}_u
+            \alpha\pqty{\vb{v}_j} = \sum_{i = 1}^{m} a_{i, j} \vb{w}_i
         \]
         with \(A = \pqty{a_{i, j}}\). Then \(\bqty{\alpha}_{\mathcal{C}}^{\basis} = A\).
     \end{enumerate}
@@ -167,7 +167,7 @@ It is relatively obvious that for any basis \(\basis\) of \(V\), we have
     so the \(j\)-th column of \(P\) is \(\bqty{\vb{v}_j}_{\basis'}\).
 \end{definition}
 
-Recall that a matrix \(A \in \matrixset_{n \times n} \pqty{\FF}\) is \term{invertible} if there exists \(A\inverse \in \matrixset_{m \times n} \pqty{\FF}\) such that \(A A\inverse = A\inverse A = I_n\), and we call \(A\inverse\) an \term{inverse} for \(A\). The \term{group} of invertible \(n \times n\) matrices over \(\FF\) is denoted \(\GL_n \pqty{\FF}\).
+Recall that a matrix \(A \in \matrixset_{n \times n} \pqty{\FF}\) is \term{invertible} if there exists \(A\inverse \in \matrixset_{n \times n} \pqty{\FF}\) such that \(A A\inverse = A\inverse A = I_n\), and we call \(A\inverse\) an \term{inverse} for \(A\). The \term{group} of invertible \(n \times n\) matrices over \(\FF\) is denoted \(\GL_n \pqty{\FF}\).
 
 \begin{proposition}[Change of Basis Matrices]
     \label{prop:change-of-basis-matrix}%
@@ -395,7 +395,7 @@ Suppose the rows of \(A\) are \(\vb{r}_1, \ldots, \vb{r}_m\), in the form
     A = \pmqty{\vb{r}_1 \\ \vdots \\ \vb{r}_m}.
 \]
 
-\begin{definition}[Elemnetary Row Operations (EROs)]
+\begin{definition}[Elementary Row Operations (EROs)]
     The three types of \term{elementary row operations (EROs)} on \(A\) are as follows.
     \begin{enumerate}
         \item Swap \(\vb{r}_i\) and \(\vb{r}_j\) for \(i \neq j\).
@@ -483,7 +483,7 @@ Note that elementary row operations preserve the row space of a matrix, and elem
     \[
         \sum_{i = 1}^{k} \lambda_i \vb{r}_i = \vb{0}
     \]
-    for some \(\lambda_i \in \FF\). Let \(p\pqty{\vb{r}_i} = j_i\), then it has to be a strictly increasing sequence \(j_1 < j_2 < \cdots < j_k\). By observing each \(j_i\)-th entry of the sum, we see that \(\lambda_i = 0\) for all \(i\). Sp \(\set{\vb{r}_1, \ldots, \vb{r}_k}\) is linearly independent.
+    for some \(\lambda_i \in \FF\). Let \(p\pqty{\vb{r}_i} = j_i\), then it has to be a strictly increasing sequence \(j_1 < j_2 < \cdots < j_k\). By observing each \(j_i\)-th entry of the sum, we see that \(\lambda_i = 0\) for all \(i\). So \(\set{\vb{r}_1, \ldots, \vb{r}_k}\) is linearly independent.
 \end{proof}
 
 \begin{proposition}[Matrix can be put into RREF]

@@ -26,7 +26,7 @@ Throughout this chapter, we discuss square matrices \(A \in \matrixset_{n \times
 \begin{definition}[Determinant, Volume Form]
     \(\det\pqty{A}\) is the \term{determinant} of \(A\), sometimes also denoted \(\abs{A}\).
 
-    A function satisfying the alternating property and the multilineality property is called a \term{\(n\)-dimensional volume form}.
+    A function satisfying the alternating property and the multilinearity property is called a \term{\(n\)-dimensional volume form}.
 \end{definition}
 
 \begin{lemma}[Properties of Volume Forms]
@@ -162,7 +162,7 @@ and this is known as \term{Leibniz formula}.
 \end{proposition}
 
 \begin{proof}
-    If \(\rank\pqty{A} < n\) or \(\rank\pqty{B} < n\), then \(\rank\pqty{AB} < n\) and hence \(\det\pqty{AB} = 0 = \det\pqty{A} \det\pqty{B}\) by \autoref{cor:determinant-calculation}. Otherwise, we can write \(A = E_1 \cdots E_l\) and \(B = E'_1 \cdots E_k\) for elementary matrices \(E_i, E'j\). Then we have \(AB = E_1 \cdots E_l E'_1 \cdots E'_k\), and applying \autoref{cor:determinant-calculation} gives us the result as desired.
+    If \(\rank\pqty{A} < n\) or \(\rank\pqty{B} < n\), then \(\rank\pqty{AB} < n\) and hence \(\det\pqty{AB} = 0 = \det\pqty{A} \det\pqty{B}\) by \autoref{cor:determinant-calculation}. Otherwise, we can write \(A = E_1 \cdots E_l\) and \(B = E'_1 \cdots E'_k\) for elementary matrices \(E_i, E'_j\). Then we have \(AB = E_1 \cdots E_l E'_1 \cdots E'_k\), and applying \autoref{cor:determinant-calculation} gives us the result as desired.
 \end{proof}
 
 \begin{corollary}[Determinants define Homomorphism]
@@ -254,7 +254,7 @@ and this is known as \term{Leibniz formula}.
 \end{proposition}
 
 \begin{proof}
-    Let \(C \in \matrixset_{\pqty{k + l} \times \pqty{k + l}} \pqty{\FF}\) be the block-triangular matrix. Then \(c_{ij} = 0\) ofr all \(i \geq k + 1\), \(j \leq k\). Then for all \(\sigma \in S_n\), if
+    Let \(C \in \matrixset_{\pqty{k + l} \times \pqty{k + l}} \pqty{\FF}\) be the block-triangular matrix. Then \(c_{ij} = 0\) for all \(i \geq k + 1\), \(j \leq k\). Then for all \(\sigma \in S_n\), if
     \[
         \prod_{i = 1}^{n} c_{\sigma\pqty{i}, i} \neq 0,
     \]

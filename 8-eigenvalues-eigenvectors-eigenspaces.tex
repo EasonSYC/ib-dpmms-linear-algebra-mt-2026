@@ -23,7 +23,7 @@
 
     A matrix \(A \in \matrixset_{n \times n} \pqty{\FF}\) is \term{triangularisable} (respectively, \term{diagonalisable}) if it is similar to a triangular (respectively, diagonal) matrix.
 
-    Let \(V\) be a finite dimensional vector space over \(\FF\), and let \(\alpha \in \linearmap\pqty{V, V}\). We say \(\alpha\) is \term{triangularisable} (respectively, \term{diagonalisable}) if there exists a basis \(\basis\) of \(V\) such that the matrix representation of \(\alpha\) with respect to \(\basis\) is triangular (respectively, diagonal).
+    Let \(V\) be a finite-dimensional vector space over \(\FF\), and let \(\alpha \in \linearmap\pqty{V, V}\). We say \(\alpha\) is \term{triangularisable} (respectively, \term{diagonalisable}) if there exists a basis \(\basis\) of \(V\) such that the matrix representation of \(\alpha\) with respect to \(\basis\) is triangular (respectively, diagonal).
 \end{definition}
 
 \begin{remark}
@@ -32,14 +32,14 @@
 
 It is easy to compute determinants of triangular matrices, while diagonal matrices are easier to analyse similarity class of a matrix.
 
-Note that if there is a basis \(\basis = \set{\vb{v}_1, \ldots, \vb{v}_n}\) is a basis for \(V\), such that
+Note that if there is a basis \(\basis = \set{\vb{v}_1, \ldots, \vb{v}_n}\) for \(V\) such that
 \[
     \bqty{\alpha}_{\basis}^{\basis} = \pmqty{\dmat{\lambda_1, \ddots, \lambda_n}},
 \]
 then \(\alpha\pqty{\vb{v}_i} = \lambda_i \vb{v}_i\) for all \(i = 1, \ldots, n\).
 
 \begin{definition}[Eigenvalues and Eigenvectors]
-    Let \(V\) be a vector space of \(\FF\), and let \(\alpha \in \linearmap\pqty{V, V}\).
+    Let \(V\) be a vector space over \(\FF\), and let \(\alpha \in \linearmap\pqty{V, V}\).
     \begin{itemize}
         \item \(\lambda \in \FF\) is an \term{eigenvalue} of \(\alpha\), if there exists a non-zero vector \(\vb{0} \neq \vb{v} \in V\) such that \(\alpha\pqty{\vb{v}} = \lambda \vb{v}\).
         \item Such a vector \(\vb{0} \neq \vb{v} \in V\) is called an \term{eigenvector} of \(\alpha\) corresponding to the eigenvalue \(\lambda\).
@@ -263,7 +263,7 @@ Note that \autoref{thm:triangularisability-complex-matrices} follows from \autor
 \subsection{Minimal Polynomials and the Cayley--Hamilton Theorem}
 
 \begin{definition}[Polynomial on Linear Maps and Matrices]
-    Let \(V\) be a finite-dimensional vector space over \(\alpha\), and let \(\alpha \in \linearmap\pqty{V, V}\). Let \(p\) be a polynomial
+    Let \(V\) be a finite-dimensional vector space over \(\FF\), and let \(\alpha \in \linearmap\pqty{V, V}\). Let \(p\) be a polynomial
     \[
         p\pqty{t} = \sum_{i = 0}^{n} a_i t^i \in \FF\bqty{t}.
     \]
@@ -360,7 +360,7 @@ then the remark above says that \(I_\alpha\) is non-empty, and it has an element
 
 \begin{proof}[\proofname\ of \autoref{thm:cayley-hamilton-theorem} over \(\CC\)]
     By \autoref{thm:triangularisability-complex-matrices}, there is a basis
-    \(\basis = \set{v_1, v_2, \ldots, v_n}\) of \(V\) such that
+    \(\basis = \set{\vb{v}_1, \vb{v}_2, \ldots, \vb{v}_n}\) of \(V\) such that
     \[
         \bqty{\alpha}_{\basis}^{\basis} = \pmqty{
             \lambda_1 & * & \cdots & * \\
@@ -376,7 +376,7 @@ then the remark above says that \(I_\alpha\) is non-empty, and it has an element
 
     Define the subspace
     \[
-        U_j = \spn\set{v_1, \ldots, v_j} \subspace V,
+        U_j = \spn\set{\vb{v}_1, \ldots, \vb{v}_j} \subspace V,
     \]
     so that \(U_0 = \set{\vb{0}}\) and \(U_n = V\). Then for each \(1 \leq j \leq n\), we have
     \[
@@ -816,7 +816,7 @@ We will give a proof of uniqueness, but for existence this is non-examinable (we
 \end{example}
 
 \begin{remark}
-    For \(n \geq 3\), the Jordan normal form is uniquely determined by its minimal polynomial. This is not true for larger matrices.
+    For \(n = 3\), the Jordan normal form is uniquely determined by its minimal polynomial. This is not true for larger matrices.
 \end{remark}
 
 Recall that the Jordan block \(J_n \pqty{\lambda}\) has algebraic multiplicity \(a_{\lambda} = n\), geometric multiplicity \(g_{\lambda} = 1\), and minimal polynomial \(m_{J_n \pqty{\lambda}} \pqty{t} = \pqty{t - \lambda}^n\). Further, note that if a matrix \(A\) is in block-diagonal form
@@ -899,7 +899,7 @@ For geometric multiplicities, note \(\rank\pqty{A} = \sum_{i = 1}^{k} \rank\pqty
             0 & 0 & 2
         },
     \]
-    and this can be computed by the the geometric eigenspace \(V_1\) corresponding to the eigenvalue \(\lambda = 1\). We have
+    and this can be computed from the geometric eigenspace \(V_1\) corresponding to the eigenvalue \(\lambda = 1\). We have
     \[
         A - I_3 = \pmqty{
             2 & -2 & 0 \\
@@ -916,7 +916,7 @@ For geometric multiplicities, note \(\rank\pqty{A} = \sum_{i = 1}^{k} \rank\pqty
         }.
     \]
 
-    To find the basis in which gives the Jordan normal form, similarly compute an eigenvector for \(\lambda = 2\), which is given by \(\vb{v}_1 = \pmqty{2 \\ 1 \\ 2}\). Then we need to find a vector \(\vb{v}_3\) such that
+    To find the basis in which the Jordan normal form is given, similarly compute an eigenvector for \(\lambda = 2\), which is given by \(\vb{v}_1 = \pmqty{2 \\ 1 \\ 2}\). Then we need to find a vector \(\vb{v}_3\) such that
     \[
         A \vb{v}_3 = \vb{v}_2 + \vb{v}_3,
     \]
@@ -1049,7 +1049,7 @@ We outline how prove the existence here.
 Now we may sketch the proof of the existence of Jordan normal form for complex matrices.
 
 \begin{proof}[\proofname\ of Existence of JNF]
-    First, let \(\lambda_1, \ldots, \lambda_k \in \CC\) are the eigenvalues of \(A\). Then \(A\) commutes with the matrices \(\pqty{A - \lambda_i I_n}\), and hence preserves the general eigenspaces \(V_i\).
+    First, let \(\lambda_1, \ldots, \lambda_k \in \CC\) be the eigenvalues of \(A\). Then \(A\) commutes with the matrices \(\pqty{A - \lambda_i I_n}\), and hence preserves the general eigenspaces \(V_i\).
 
     Thus \(A\) is similar to a block-diagonal matrix
     \[

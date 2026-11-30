@@ -183,7 +183,7 @@ The first two are relatively familiar, although the sets are of different length
         \set{\dual{\vb{v}_{k+1}}, \ldots, \dual{\vb{v}_n}}.
     \]
 
-    First, we prove that this is a subspace of \(\annihilator{U}\). For \(i \leq k, j \geq k + 1\), we note \(\dual{\vb{v}_j} \pqty{\vb{v}_i} = \kronecker_{j, i} = 0\). So \(\dual{\vb{v_j}} \in \annihilator{\basis_U} = \annihilator{U}\) for \(j = k + 1, \ldots, n\).
+    First, we prove that this is a subspace of \(\annihilator{U}\). For \(i \leq k, j \geq k + 1\), we note \(\dual{\vb{v}_j} \pqty{\vb{v}_i} = \kronecker_{j, i} = 0\). So \(\dual{\vb{v}_j} \in \annihilator{\basis_U} = \annihilator{U}\) for \(j = k + 1, \ldots, n\).
 
     Linear independence inherits from the linear independence of the dual basis. To show it is spanning, let \(\theta \in \annihilator{U}\). Then we can write
     \[
@@ -410,7 +410,7 @@ Intuitively, dual maps are the analogue of transpose of matrices in the abstract
         \item Suppose \(\rank\pqty{\dual{\alpha}} = \rank\pqty{\alpha}\). Then we have
         \begin{align*}
             \dim\pqty{\annihilator{\ker\pqty{\alpha}}} &= \dim\pqty{V} - \dim\pqty{\ker\pqty{\alpha}} && \text{by \autoref{prop:dimension-of-annihilator}} \\
-            &= \rank \alpha && \text{by \autoref{thm:rank-nullity}} \\
+            &= \rank \alpha && \text{by \autoref{thm:rank-nullity-thm}} \\
             &= \rank \dual{\alpha} \\
             &= \dim\pqty{\img\pqty{\dual{\alpha}}}.
         \end{align*}
@@ -504,7 +504,7 @@ Then if \(V\) is finite-dimensional, by dimensions we have
 \end{proof}
 
 \begin{remark}
-    For any finite-dimensional space, \(V \isomorphic \dual{V}\), but any such isomorphism depends on a choice a basis (i.e., it is not natural).
+    For any finite-dimensional space, \(V \isomorphic \dual{V}\), but any such isomorphism depends on a choice of basis (i.e., it is not natural).
 \end{remark}
 
 \begin{definition}[Evaluation Map, Natural Isomorphism]

@@ -1,7 +1,7 @@
 \section{Bilinear Forms}
 
 \begin{definition}[Bilinear Form]
-    Let \(U, V\) be \(\FF\)-vector spaces. A function \(\functiondomain{\phi}{U \times V}{\FF}\) is a \term{bilinear foron} if for all \(\vb{u}_1 \in U\), \(\vb{v}_0 \in V\), the maps
+    Let \(U, V\) be \(\FF\)-vector spaces. A function \(\functiondomain{\phi}{U \times V}{\FF}\) is a \term{bilinear form} if for all \(\vb{u}_0 \in U\), \(\vb{v}_0 \in V\), the maps
     \[
         \function{\phi_{\vb{u}_0}}{V}{\FF}{\vb{v}}{\phi\pqty{\vb{u}_0, \vb{v}}} \qand \function{\phi_{\vb{v}_0}}{U}{\FF}{\vb{u}}{\phi\pqty{\vb{u}, \vb{v}_0}}
     \]
@@ -179,7 +179,7 @@ This is also an equivalence relation on \(\matrixset_{n \times n} \pqty{\FF}\).
 \end{proof}
 
 \begin{definition}[Orthogonal Complement/Perpendicular Subspace]
-    Let \(\functiondomain{\phi}{U \times V}{\FF}\) be a bilinear form. Let \(S \subseteq U\) and \(T \subseteq V\). The \term{orthogonal complement/perpenducular subspace} of \(S\) is
+    Let \(\functiondomain{\phi}{U \times V}{\FF}\) be a bilinear form. Let \(S \subseteq U\) and \(T \subseteq V\). The \term{orthogonal complement/perpendicular subspace} of \(S\) is
     \[
         \rperp{S} = \set{\vb{v} \in V}{\forall \vb{u} \in S: \phi\pqty{\vb{u}, \vb{v}} = 0} \subseteq V,
     \]
@@ -309,7 +309,7 @@ One cool result about symmetric bilinear forms is that we can recover a symmetri
 
     Note \(\vb{v}_1 \notin U\), so by \autoref{thm:rank-nullity-thm} (Rank--Nullity Theorem), we have \(\dim U = n - 1\), and \(V = \spn\set{\vb{v}_1} \oplus U\).
 
-    By the induction hypothesis, there is a basis \(\basis_U = \set{\vb{v}_2, \vb{v}_2, \ldots, \vb{v}_{n}}\) for \(U\), such that the restriction of \(\phi\) to \(U\) is diagonal with respect to \(\basis_U\).
+    By the induction hypothesis, there is a basis \(\basis_U = \set{\vb{v}_2, \vb{v}_3, \ldots, \vb{v}_{n}}\) for \(U\), such that the restriction of \(\phi\) to \(U\) is diagonal with respect to \(\basis_U\).
 
     Set \(\basis = \set{\vb{v}_1} \cup \basis_U\). Then \(\basis\) is a basis for \(V\), and we have
     \[
@@ -352,7 +352,7 @@ One cool result about symmetric bilinear forms is that we can recover a symmetri
 
 \begin{corollary}[Diagonalisation of Symmetric Bilinear Forms over \(\RR\) and \(\CC\)]
     \label{cor:diagonalisation-symmetric-bilinear-forms-over-r-and-c}%
-    Suppose \(\FF = \CC\) or \(\RR\), and let \(U, V\) and \(\phi\). be as in \autoref{thm:diagonalisation-symmetric-bilinear-forms}. Define \(Q\pqty{\vb{v}} = \phi\pqty{\vb{v}, \vb{v}}\) be the quadratic form induced by \(\phi\).
+    Suppose \(\FF = \CC\) or \(\RR\), and let \(V\) and \(\phi\) be as in \autoref{thm:diagonalisation-symmetric-bilinear-forms}. Define \(Q\pqty{\vb{v}} = \phi\pqty{\vb{v}, \vb{v}}\) to be the quadratic form induced by \(\phi\).
 
     If \(\FF = \CC\), then there exists a basis \(\basis = \set{\vb{b}_1, \vb{b}_2, \ldots, \vb{b}_n}\) for \(V\) such that
     \[
