@@ -366,3 +366,181 @@ Recall that \(\functiondomain{\phi_{\textR, V}}{V}{\dual{V}}\) is linear in \aut
 
     \textbf{Surjectivity.} This is immediate as \(\dim V = \dim \dual{V}\) for finite-dimensional vector spaces.
 \end{proof}
+
+This gives another aspect on adjoint maps, and really justifies the notation clash with the dual map. For \(\alpha \in \linearmap\pqty{V}{W}\), we have the commutative diagram in \autoref{fig:commutative-diagram-dual-adjoint}.
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzcd}[sep=large]
+        \vb{w} \arrow[rrr, mapsto] \arrow[ddd, mapsto] & & & \adjoint{\alpha}\pqty{\vb{w}} \arrow[ddd, mapsto] \\
+        & W \arrow[r, "\adjoint{\alpha} (\text{adjoint})"] \arrow[d, "\phi_{\textR, W}"] & V \arrow[d, "\phi_{\textR, V}"] \\
+        & \dual{W} \arrow[r, "\dual{\alpha} (\text{dual})"] & \dual{V} \\
+        \phi_{\textR, W} \pqty{\vb{w}} \arrow[rrr, mapsto] & & & 
+        \substack{\displaystyle \functionmap{\phi_{\textR, V}\pqty{\adjoint{\alpha} \pqty{\vb{w}}}}{\vb{u}}{\inner{\vb{u}}{\adjoint{\alpha} \pqty{\vb{w}}}} \\
+        \displaystyle || \\
+        \displaystyle \functionmap{\phi_{\textR, W}\circ \alpha}{\vb{u}}{\inner{\alpha\pqty{\vb{u}}}{\vb{w}}}}
+    \end{tikzcd}
+    \caption{Commutative Diagram for Dual and Adjoint Maps}
+    \label{fig:commutative-diagram-dual-adjoint}%
+\end{figure}
+
+In other words, we could have defined the adjoint to be
+\[
+    \adjoint{\alpha} = \phi_{\textR, V}\inverse \circ \dual{\alpha} \circ \phi_{\textR, W}
+\]
+for real vector spaces.
+
+\subsection{Self-Adjoint Maps}
+
+\begin{definition}[Self-Adjoint Maps]
+    Let \(V\) be an inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\). We say that \(\alpha\) is \term{self-adjoint} if \(\alpha = \adjoint{\alpha}\).
+\end{definition}
+
+\begin{lemma}[Characterisation of Self-Adjoint Maps using Matrix Representations]
+    Let \(\FF = \RR\) or \(\CC\), \(V\) be a finite-dimensional inner product space, and \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. Then \(\alpha\) is self-adjoint, if and only if \(\bqty{\alpha}_{\basis}^{\basis}\) is symmetric (if \(\FF = \RR\)) or Hermitian (if \(\FF = \CC\)) for some (any) orthonormal basis \(\basis\) of \(V\).
+\end{lemma}
+
+\begin{proof}
+    Fix \(\basis\) to be an orthonormal basis for \(V\). Then \(\alpha\) is self adjoint if and only if
+    \[
+        \pqty{\bqty{\alpha}_{\basis}^{\basis}}\hermitian = \bqty{\adjoint{\alpha}}_{\basis}^{\basis} = \bqty{\alpha}_{\basis}^{\basis}
+    \]
+    by \autoref{thm:adjoint-map} (ii).
+\end{proof}
+
+\begin{example}[Orthogonal Projection]
+    For a finite-dimensional inner product space \(V\) and a subspace \(W \subspace V\), recall that \(V = W \obot \rperp{W}\). Then \(\pi_W \in \linearmap\pqty{V, V}\) defined as \(\pi_W \pqty{\vb{w} + \vb{u}} = \vb{W}\) for \(\vb{w} \in W\) and \(\vb{u} \in \rperp{W}\) is self-adjoint.
+
+    Indeed, note that
+    \begin{align*}
+        \inner{\pi_W \pqty{\vb{w} + \vb{u}}}{\vb{w}' + \vb{u}'} &= \inner{\vb{w}}{\vb{w}' + \vb{u}'} \\
+        &= \inner{\vb{w}}{\vb{w}'} \\
+        &= \inner{\vb{u} + \vb{w}}{\vb{w}'} \\
+        &= \inner{\vb{w} + \vb{u}}{\pi_W \pqty{\vb{w}' + \vb{u}'}},
+    \end{align*}
+    for all \(\vb{w}, \vb{w}' \in W\) and \(\vb{u}, \vb{u}' \in \rperp{W}\). Thus \(\pi_W = \adjoint{\pi_W}\).
+\end{example}
+
+\begin{proposition}[Orthogonality of Eigenvectors of Self-Adjoint Maps]
+    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. For any eigenvalues \(\lambda \neq \conjugate{\mu}\) in \(\FF\), \(\lambda\)-eigenvectors and \(\mu\)-eigenvectors are orthogonal, i.e., \(V_{\lambda} \subspace \rperp{\pqty{V_{\mu}}}\).
+\end{proposition}
+
+\begin{proof}
+    Let \(\vb{v} \in V_{\lambda}\) and \(\vb{w} \in V_{\mu}\). Then we have
+    \begin{align*}
+        \lambda \inner{\vb{v}}{\vb{w}} &= \inner{\lambda \vb{v}}{\vb{w}} \\
+        &= \inner{\alpha \vb{v}}{\vb{w}} \\
+        &= \inner{\vb{v}}{\alpha \vb{w}} \\
+        &= \inner{\vb{v}}{\mu \vb{w}} \\
+        &= \conjugate{\mu} \inner{\vb{v}}{\vb{w}}.
+    \end{align*}
+
+    Since \(\lambda \neq \conjugate{\mu}\), we have \(\inner{\vb{v}}{\vb{w}} = 0\).
+\end{proof}
+
+\begin{theorem}[Spectral Theorem for Self-Adjoint Maps]
+    \label{thm:spectral-theorem-for-self-adjoint-maps}%
+    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. Then there exists an orthonormal basis of \(V\) consisting of eigenvectors of \(\alpha\), and all eigenvalues of \(\alpha\) are real.
+\end{theorem}
+
+\begin{lemma}[Self-Adjoint Maps have Real Eigenvalues]
+    \label{lem:self-adjoint-maps-have-real-eigenvalues}%
+    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. Then all eigenvalues of \(\alpha\) are real.
+\end{lemma}
+
+\begin{proof}
+    Suppose \(\lambda \in \FF\) is an eigenvalue of \(\alpha\), and let \(\vb{0} \neq \vb{v} \in V_{\lambda}\) be a corresponding eigenvector. Then we have
+    \begin{align*}
+        \lambda \inner{\vb{v}}{\vb{v}} &= \inner{\lambda \vb{v}}{\vb{v}} \\
+        &= \inner{\alpha \vb{v}}{\vb{v}} \\
+        &= \inner{\vb{v}}{\alpha \vb{v}} \\
+        &= \inner{\vb{v}}{\lambda \vb{v}} \\
+        &= \conjugate{\lambda} \inner{\vb{v}}{\vb{v}}.
+    \end{align*}
+
+    Since \(\inner{\vb{v}}{\vb{v}} > 0\), we have \(\lambda = \conjugate{\lambda}\), which implies that \(\lambda\) is real.
+\end{proof}
+
+\begin{corollary}[Hermitian Matrices have Real Eigenvalues]
+    If \(A \in \matrixset_{n \times n} \pqty{\CC}\) is Hermitian, then all eigenvalues of \(A\) are real.
+\end{corollary}
+
+\begin{lemma}[Adjoint Maps Preserve Orthogonal Complements]
+    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\). Suppose \(W \subspace V\) is such that \(\alpha\pqty{W} \subspace W\). Then \(\adjoint{\alpha} \pqty{\rperp{W}} \subspace \rperp{W}\).
+\end{lemma}
+
+\begin{proof}
+    Let \(\vb{w} \in W\) and \(\vb{u} \in \rperp{W}\). Then we have
+    \[
+        \inner{\vb{w}}{\adjoint{\alpha} \pqty{\vb{u}}} = \inner{\alpha\pqty{\vb{w}}}{\vb{u}} = 0,
+    \]
+    as \(\alpha\pqty{\vb{w}} \in W\). This holds for all \(\vb{w} \in W\), so \(\adjoint{\alpha} \pqty{\vb{u}} \in \rperp{W}\).
+\end{proof}
+
+\begin{lemma}[Self-Adjoint Maps have Eigenvectors]
+    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. TThen \(\alpha\) has an eigenvector.
+\end{lemma}
+
+\begin{remark}
+    This is trivial if \(\FF = \CC\) since the characteristic polynomial of \(\alpha\) has a root in \(\CC\). However, if \(\FF = \RR\), then we need to use the fact that self-adjoint maps have real eigenvalues.
+\end{remark}
+
+\begin{proof}
+    Using matrices, let \(\basis\) be an orthonormal basis for \(V\), and let \(A = \bqty{\alpha}_{\basis}^{\basis} \in \matrixset_{n \times n} \pqty{\FF}\). 
+
+    Consider \(\characteristic_A\pqty{t}\) as a complex polynomial. By \autoref{thm:fundamental-theorem-of-algebra} (Fundamental Theorem of Algebra), there exists \(\lambda \in \CC\) such that \(\characteristic_A\pqty{\lambda} = 0\).
+
+    If \(\FF = \CC\), then we are done, since \(\lambda\) is an eigenvalue of \(A\), and hence \(\alpha\) has an eigenvector.
+
+    If \(\FF = \RR\), then \(A\) is symmetric, and hence \(\lambda\) is real by \autoref{lem:self-adjoint-maps-have-real-eigenvalues}. Let \(\vb{0} \neq \vb{c} \in \CC^n\) be a corresponding eigenvector of \(A\). Then write \(\vb{c} = \vb{a} + i \vb{b}\) for some \(\vb{a}, \vb{b} \in \RR^n\). Then we note
+    \[
+        A \vb{a} + i A \vb{b} = A \vb{c} = \lambda \vb{c} = \lambda \vb{a} + i \lambda \vb{b},
+    \]
+    so \(A \vb{a} = \lambda \vb{a}\) and \(A \vb{b} = \lambda \vb{b}\). Since \(\vb{c} \neq \vb{0}\), we have either \(\vb{a} \neq \vb{0}\) or \(\vb{b} \neq \vb{0}\). Hence, either \(\vb{a}\) or \(\vb{b}\) is a real eigenvector of \(A\), and hence of \(\alpha\).
+\end{proof}
+
+\begin{proof}[\proofname\ of \autoref{thm:spectral-theorem-for-self-adjoint-maps} (Spectral Theorem for Self-Adjoint Maps)]
+    We induct on the dimension of \(V\). Let \(\vb{0} \neq \vb{v}_1 \in V\) be an eigenvector of \(\alpha\) with eigenvalue \(\lambda \in \RR\). Normalising, we assume \(\norm{\vb{v}_1} = 1\). Then we have \(\alpha\pqty{\spn\set{\vb{v}_1}} \subspace \spn\set{\vb{v}_1}\), and hence \(\adjoint{\alpha} \pqty{\rperp{\pqty{\spn\set{\vb{v}_1}}}} \subspace \rperp{\pqty{\spn\set{\vb{v}_1}}}\).
+    
+    
+    Set \(\alpha' = \rightbar{\alpha}_{\rperp{\pqty{\spn\set{\vb{v}_1}}}}\). Note for \(\vb{u}, \vb{v} \in \rperp{\pqty{\spn\set{\vb{v}_1}}}\), we have
+    \[
+        \inner{\alpha' \vb{u}}{\vb{v}} = \inner{\alpha \vb{u}}{\vb{v}} = \inner{\vb{u}}{\alpha \vb{v}} = \inner{\vb{u}}{\alpha' \vb{v}},
+    \]
+    so \(\alpha'\) is self-adjoint. By induction dimension, there is an orthonormal basis \(\set{\vb{v}_2, \ldots, \vb{v}_n}\) of \(\rperp{\pqty{\spn\set{\vb{v}_1}}}\) consisting of eigenvectors of \(\alpha'\).
+
+    But we know \(V = \spn\set{\vb{v}_1} \obot \rperp{\pqty{\spn\set{\vb{v}_1}}}\), so \(\set{\vb{v}_1, \ldots, \vb{v}_n}\) is an orthonormal basis of \(V\) consisting of eigenvectors of \(\alpha\).
+\end{proof}
+
+Recall from \textit{IA Groups} and \textit{IA Vectors and Matrices} that
+\[
+    \Or\pqty{n} = \set{A \in \matrixset_{n \times n} \pqty{\RR}}{A\transpose A = I_n} \subgroup \GL_n\pqty{\RR}
+\]
+is the \term{orthogonal group}, and
+\[
+    \U\pqty{n} = \set{A \in \matrixset_{n \times n} \pqty{\CC}}{A\hermitian A = I_n} \subgroup \GL_n\pqty{\CC}
+\]
+is the \term{unitary group}.
+
+\begin{remark}
+    For \(A \in \matrixset_{n \times n} \pqty{\FF}\) where \(\FF = \RR\) or \(\FF = \CC\), we have \(A \in \Or\pqty{n}\) or \(A \in \U\pqty{n}\) if and only if the columns of \(A\) form an orthonormal basis of \(\FF^n\), with respect to the standard dot product.
+\end{remark}
+
+\begin{corollary}[Diagonalisation of Symmetric/Hermitian Matrices]
+    \begin{enumerate}[label=(\roman*)]
+        \item If \(A \in \matrixset_{n \times n} \pqty{\RR}\) is symmetric, then there exists \(P \in \Or\pqty{n}\) such that \(P\inverse A P\) is diagonal.
+        \item If \(A \in \matrixset_{n \times n} \pqty{\CC}\) is Hermitian, then there exists \(P \in \U\pqty{n}\) such that \(P\inverse A P\) is diagonal.
+    \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+    Apply \autoref{thm:spectral-theorem-for-self-adjoint-maps} (Spectral Theorem for Self-Adjoint Maps) to \(\alpha \in \linearmap\pqty{\FF^n, \FF^n}\) defined by \(\alpha\pqty{\vb{v}} = A \vb{v}\). Then \(\alpha\) is self-adjoint with respect to the standard dot product. Let \(\basis = \set{\vb{v}_1, \ldots, \vb{v}_n}\) be an orthonormal basis of eigenvectors of \(\alpha\) with real eigenvalues \(\lambda_1, \ldots, \lambda_n\). Then set
+    \[
+        P = \pmqty{\vb{v}_1 & \cdots & \vb{v}_n} \in \matrixset_{n \times n} \pqty{\FF}
+    \]
+    and \(P\) is orthogonal/unitary. Moreover,
+    \[
+        AP = \pmqty{A \vb{v}_1 & \cdots & A \vb{v}_n} = \pmqty{\lambda_1 \vb{v}_1 & \cdots & \lambda_n \vb{v}_n},
+    \]
+    so \(P\inverse A P = \pmqty{\lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n}\) is diagonal.
+\end{proof}
