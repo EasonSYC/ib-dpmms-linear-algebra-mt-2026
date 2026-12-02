@@ -344,7 +344,7 @@ In other words, a matrix travels through an inner product to become its Hermitia
     This is a notation clash with the dual map \(\functiondomain{\dual{\alpha}}{\dual{W}}{\dual{V}}\). There is a reason for this!
 \end{remark}
 
-Recall that we have the right/left linear maps, if we write \(\phi\pqty{\vb{v}, \vb{w}} = \inner{\vb{v}}{\vb{w}}\), fix \(\vb{v} \in V\), we have an element \(\phi_{\textR, V} \pqty{\vb{v}} \in \dual{V}\), given by
+Write \(\phi\pqty{\vb{v}, \vb{w}} = \inner{\vb{v}}{\vb{w}}\). The right linear map \(\functiondomain{\phi_{\textR, V}}{V}{\dual{V}}\) is given by
 \[
     \phi_{\textR, V} \pqty{\vb{v}} \pqty{\vb{w}} = \inner{\vb{v}}{\vb{w}}.
 \]
@@ -364,10 +364,10 @@ Recall that \(\functiondomain{\phi_{\textR, V}}{V}{\dual{V}}\) is linear in \aut
     \]
     so \(\vb{v} = \vb{0}\) by positive-definiteness.
 
-    \textbf{Surjectivity.} This is immediate as \(\dim V = \dim \dual{V}\) for finite-dimensional vector spaces.
+    \textbf{Surjectivity.} Since \(\dim V = \dim \dual{V}\) for finite-dimensional vector spaces, the injective map \(\phi_{\textR, V}\) is also surjective.
 \end{proof}
 
-This gives another aspect on adjoint maps, and really justifies the notation clash with the dual map. For \(\alpha \in \linearmap\pqty{V}{W}\), we have the commutative diagram in \autoref{fig:commutative-diagram-dual-adjoint}.
+This gives another perspective on adjoint maps, and explains the connection with the dual map. For \(\alpha \in \linearmap\pqty{V}{W}\), we have the commutative diagram in \autoref{fig:commutative-diagram-dual-adjoint}.
 
 \begin{figure}[ht!]
     \centering
@@ -384,11 +384,10 @@ This gives another aspect on adjoint maps, and really justifies the notation cla
     \label{fig:commutative-diagram-dual-adjoint}%
 \end{figure}
 
-In other words, we could have defined the adjoint to be
+For finite-dimensional real inner product spaces \(V\) and \(W\), this means that the adjoint could equivalently be defined by
 \[
     \adjoint{\alpha} = \phi_{\textR, V}\inverse \circ \dual{\alpha} \circ \phi_{\textR, W}
 \]
-for real vector spaces.
 
 \subsection{Self-Adjoint Maps}
 
@@ -397,7 +396,7 @@ for real vector spaces.
 \end{definition}
 
 \begin{lemma}[Characterisation of Self-Adjoint Maps using Matrix Representations]
-    Let \(\FF = \RR\) or \(\CC\), \(V\) be a finite-dimensional inner product space, and \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. Then \(\alpha\) is self-adjoint, if and only if \(\bqty{\alpha}_{\basis}^{\basis}\) is symmetric (if \(\FF = \RR\)) or Hermitian (if \(\FF = \CC\)) for some (any) orthonormal basis \(\basis\) of \(V\).
+    Let \(\FF = \RR\) or \(\CC\), \(V\) be a finite-dimensional inner product space, and \(\alpha \in \linearmap\pqty{V, V}\). Then \(\alpha\) is self-adjoint if and only if \(\bqty{\alpha}_{\basis}^{\basis}\) is symmetric (if \(\FF = \RR\)) or Hermitian (if \(\FF = \CC\)) for some (equivalently, every) orthonormal basis \(\basis\) of \(V\).
 \end{lemma}
 
 \begin{proof}
@@ -409,7 +408,7 @@ for real vector spaces.
 \end{proof}
 
 \begin{example}[Orthogonal Projection]
-    For a finite-dimensional inner product space \(V\) and a subspace \(W \subspace V\), recall that \(V = W \obot \rperp{W}\). Then \(\pi_W \in \linearmap\pqty{V, V}\) defined as \(\pi_W \pqty{\vb{w} + \vb{u}} = \vb{W}\) for \(\vb{w} \in W\) and \(\vb{u} \in \rperp{W}\) is self-adjoint.
+    For a finite-dimensional inner product space \(V\) and a subspace \(W \subspace V\), recall that \(V = W \obot \rperp{W}\). Then \(\pi_W \in \linearmap\pqty{V, V}\) defined as \(\pi_W \pqty{\vb{w} + \vb{u}} = \vb{w}\) for \(\vb{w} \in W\) and \(\vb{u} \in \rperp{W}\) is self-adjoint.
 
     Indeed, note that
     \begin{align*}
@@ -480,11 +479,11 @@ for real vector spaces.
 
 \begin{lemma}[Self-Adjoint Maps have Eigenvalues]
     \label{lem:self-adjoint-maps-have-eigenvalues}%
-    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. Then \(\alpha\) has an eigenvalue.
+    Let \(V\) be a non-zero finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. Then \(\alpha\) has an eigenvalue.
 \end{lemma}
 
 \begin{remark}
-    This is trivial if \(\FF = \CC\) since the characteristic polynomial of \(\alpha\) has a root in \(\CC\). However, if \(\FF = \RR\), then we need to use the fact that self-adjoint maps have real eigenvalues.
+    This is trivial if \(\FF = \CC\) since the characteristic polynomial of \(\alpha\) has a root in \(\CC\). However, if \(\FF = \RR\), then we also need to show that a root of the characteristic polynomial is real and has a corresponding real eigenvector.
 \end{remark}
 
 \begin{proof}
@@ -502,14 +501,14 @@ for real vector spaces.
 \end{proof}
 
 \begin{proof}[\proofname\ of \autoref{thm:spectral-theorem-for-self-adjoint-maps} (Spectral Theorem for Self-Adjoint Maps)]
-    We induct on the dimension of \(V\). Let \(\vb{0} \neq \vb{v}_1 \in V\) be an eigenvector of \(\alpha\) with eigenvalue \(\lambda \in \RR\). Normalising, we assume \(\norm{\vb{v}_1} = 1\). Then we have \(\alpha\pqty{\spn\set{\vb{v}_1}} \subspace \spn\set{\vb{v}_1}\), and hence \(\adjoint{\alpha} \pqty{\rperp{\pqty{\spn\set{\vb{v}_1}}}} \subspace \rperp{\pqty{\spn\set{\vb{v}_1}}}\).
+    We induct on the dimension of \(V\). If \(\dim V = 0\), the empty set is an orthonormal basis and the result holds vacuously. Otherwise, let \(\vb{0} \neq \vb{v}_1 \in V\) be an eigenvector of \(\alpha\) with eigenvalue \(\lambda \in \RR\). Normalising, we assume \(\norm{\vb{v}_1} = 1\). Then we have \(\alpha\pqty{\spn\set{\vb{v}_1}} \subspace \spn\set{\vb{v}_1}\), and hence \(\adjoint{\alpha} \pqty{\rperp{\pqty{\spn\set{\vb{v}_1}}}} \subspace \rperp{\pqty{\spn\set{\vb{v}_1}}}\).
     
     
     Set \(\alpha' = \rightbar{\alpha}_{\rperp{\pqty{\spn\set{\vb{v}_1}}}}\). Note for \(\vb{u}, \vb{v} \in \rperp{\pqty{\spn\set{\vb{v}_1}}}\), we have
     \[
         \inner{\alpha' \vb{u}}{\vb{v}} = \inner{\alpha \vb{u}}{\vb{v}} = \inner{\vb{u}}{\alpha \vb{v}} = \inner{\vb{u}}{\alpha' \vb{v}},
     \]
-    so \(\alpha'\) is self-adjoint. By induction dimension, there is an orthonormal basis \(\set{\vb{v}_2, \ldots, \vb{v}_n}\) of \(\rperp{\pqty{\spn\set{\vb{v}_1}}}\) consisting of eigenvectors of \(\alpha'\).
+    so \(\alpha'\) is self-adjoint. By the induction hypothesis, there is an orthonormal basis \(\set{\vb{v}_2, \ldots, \vb{v}_n}\) of \(\rperp{\pqty{\spn\set{\vb{v}_1}}}\) consisting of eigenvectors of \(\alpha'\).
 
     But we know \(V = \spn\set{\vb{v}_1} \obot \rperp{\pqty{\spn\set{\vb{v}_1}}}\), so \(\set{\vb{v}_1, \ldots, \vb{v}_n}\) is an orthonormal basis of \(V\) consisting of eigenvectors of \(\alpha\).
 \end{proof}
@@ -550,11 +549,11 @@ is the \term{unitary group}.
 
 \begin{corollary}[Simultaneously Diagonal Forms]
     \label{cor:simultaneously-diagonal-forms}%
-    Let \(V\) be a finite-dimensional vector space. Let \(\functiondomain{\phi, \psi}{V \times V}{\FF}\) be two symmetric bilinear (\(\FF = \RR\))/Hermitian (\(\FF = \CC\)) forms on \(V\). Suppose \(\phi\) is positive definitive. Then there exists a basis \(\basis\) of \(V\) such that \(\bqty{\phi}_{\basis}\) is the identity matrix, and \(\bqty{\psi}_{\basis}\) is diagonal.
+    Let \(V\) be a finite-dimensional vector space. Let \(\functiondomain{\phi, \psi}{V \times V}{\FF}\) be two symmetric bilinear (\(\FF = \RR\))/Hermitian (\(\FF = \CC\)) forms on \(V\). Suppose \(\phi\) is positive definite. Then there exists a basis \(\basis\) of \(V\) such that \(\bqty{\phi}_{\basis}\) is the identity matrix, and \(\bqty{\psi}_{\basis}\) is diagonal.
 \end{corollary}
 
 \begin{example}
-    There is no \(G \in \GL_2 \pqty{\RR}\) such that \(P A P\transpose\) and \(P B P \transpose\) are both diagonal, where
+    There is no \(P \in \GL_2 \pqty{\RR}\) such that \(P A P\transpose\) and \(P B P \transpose\) are both diagonal, where
     \[
         A = \pmqty{1 & 0 \\ 0 & -1}, \quad B = \pmqty{0 & 1 \\ 1 & 0}.
     \]
@@ -582,9 +581,9 @@ is the \term{unitary group}.
 \end{proof}
 
 \begin{remark}
-    If \(\alpha, \beta \in \linearmap\pqty{V, W}\) and \(\gamma \in \linearmap\pqty{U, V}\) and \(\lambda \in \FF\), then we note
+    If \(\alpha, \beta \in \linearmap\pqty{V, W}\), \(\gamma \in \linearmap\pqty{U, V}\), and \(\lambda \in \FF\), then we note
     \begin{enumerate}[label=(\roman*)]
-        \item \(\adjoint{\pqty{\alpha + \lambda B}} = \adjoint{\alpha} + \conjugate{\lambda} \adjoint{B}\);
+        \item \(\adjoint{\pqty{\alpha + \lambda \beta}} = \adjoint{\alpha} + \conjugate{\lambda} \adjoint{\beta}\);
         \item \(\adjoint{\pqty{\beta \circ \gamma}} = \adjoint{\gamma} \circ \adjoint{\beta}\);
         \item in particular, if a linear map \(\alpha\) is an isomorphism, then \(\adjoint{\alpha}\) is also an isomorphism, and \(\adjoint{\pqty{\alpha\inverse}} = \pqty{\adjoint{\alpha}}\inverse\).
     \end{enumerate}
@@ -647,7 +646,7 @@ is the \term{unitary group}.
 
 \begin{corollary}[Characterisation of Isometries using Matrix Representations]
     \label{cor:characterisation-of-isometries-using-matrix-representations}%
-    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\). Then \(\alpha\) is an isometry if and only if for some orthonormal basis \(\basis\) for \(V\), \(\bqty{\alpha}_{\basis}^{\basis} \in \Or\pqty{n}\) (\(\FF = \RR\)) or \(\U\pqty{n}\) (\(\FF = \CC\)).
+    Let \(V\) be a finite-dimensional inner product space of dimension \(n\), and let \(\alpha \in \linearmap\pqty{V, V}\). Then \(\alpha\) is an isometry if and only if for some orthonormal basis \(\basis\) for \(V\), \(\bqty{\alpha}_{\basis}^{\basis} \in \Or\pqty{n}\) (\(\FF = \RR\)) or \(\U\pqty{n}\) (\(\FF = \CC\)).
 \end{corollary}
 
 \begin{proof}
