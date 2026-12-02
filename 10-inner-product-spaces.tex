@@ -422,6 +422,7 @@ for real vector spaces.
 \end{example}
 
 \begin{proposition}[Orthogonality of Eigenvectors of Self-Adjoint Maps]
+    \label{prop:orthogonality-of-eigenvectors-of-self-adjoint-maps}%
     Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. For any eigenvalues \(\lambda \neq \conjugate{\mu}\) in \(\FF\), \(\lambda\)-eigenvectors and \(\mu\)-eigenvectors are orthogonal, i.e., \(V_{\lambda} \subspace \rperp{\pqty{V_{\mu}}}\).
 \end{proposition}
 
@@ -477,8 +478,9 @@ for real vector spaces.
     as \(\alpha\pqty{\vb{w}} \in W\). This holds for all \(\vb{w} \in W\), so \(\adjoint{\alpha} \pqty{\vb{u}} \in \rperp{W}\).
 \end{proof}
 
-\begin{lemma}[Self-Adjoint Maps have Eigenvectors]
-    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. TThen \(\alpha\) has an eigenvector.
+\begin{lemma}[Self-Adjoint Maps have Eigenvalues]
+    \label{lem:self-adjoint-maps-have-eigenvalues}%
+    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\) be self-adjoint. Then \(\alpha\) has an eigenvalue.
 \end{lemma}
 
 \begin{remark}
@@ -527,6 +529,7 @@ is the \term{unitary group}.
 \end{remark}
 
 \begin{corollary}[Diagonalisation of Symmetric/Hermitian Matrices]
+    \label{cor:diagonalisation-of-symmetric-hermitian-matrices}%
     \begin{enumerate}[label=(\roman*)]
         \item If \(A \in \matrixset_{n \times n} \pqty{\RR}\) is symmetric, then there exists \(P \in \Or\pqty{n}\) such that \(P\inverse A P\) is diagonal.
         \item If \(A \in \matrixset_{n \times n} \pqty{\CC}\) is Hermitian, then there exists \(P \in \U\pqty{n}\) such that \(P\inverse A P\) is diagonal.
@@ -543,4 +546,177 @@ is the \term{unitary group}.
         AP = \pmqty{A \vb{v}_1 & \cdots & A \vb{v}_n} = \pmqty{\lambda_1 \vb{v}_1 & \cdots & \lambda_n \vb{v}_n},
     \]
     so \(P\inverse A P = \pmqty{\lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n}\) is diagonal.
+\end{proof}
+
+\begin{corollary}[Simultaneously Diagonal Forms]
+    \label{cor:simultaneously-diagonal-forms}%
+    Let \(V\) be a finite-dimensional vector space. Let \(\functiondomain{\phi, \psi}{V \times V}{\FF}\) be two symmetric bilinear (\(\FF = \RR\))/Hermitian (\(\FF = \CC\)) forms on \(V\). Suppose \(\phi\) is positive definitive. Then there exists a basis \(\basis\) of \(V\) such that \(\bqty{\phi}_{\basis}\) is the identity matrix, and \(\bqty{\psi}_{\basis}\) is diagonal.
+\end{corollary}
+
+\begin{example}
+    There is no \(G \in \GL_2 \pqty{\RR}\) such that \(P A P\transpose\) and \(P B P \transpose\) are both diagonal, where
+    \[
+        A = \pmqty{1 & 0 \\ 0 & -1}, \quad B = \pmqty{0 & 1 \\ 1 & 0}.
+    \]
+
+    This shows the positive definiteness condition is necessary in \autoref{cor:simultaneously-diagonal-forms}.
+\end{example}
+
+\begin{proof}
+    Suppose \(\tilde{\basis} = \set{\tilde{\vb{b}}_1, \ldots, \tilde{\vb{b}}_n}\) is a basis of \(V\) such that \(\bqty{\phi}_{\tilde{\basis}} = I_n\). Then \(A = \bqty{\psi}_{\tilde{\basis}}\) is symmetric/Hermitian.
+
+    By \autoref{cor:diagonalisation-of-symmetric-hermitian-matrices}, there exists \(P \in \Or\pqty{n}\) or \(P \in \U\pqty{n}\) such that \(P A P\hermitian\) is diagonal. Define a new basis \(\basis = \set{\vb{b}_1, \ldots, \vb{b}_n}\) by
+    \[
+        \bqty{\vb{b}_i}_{\tilde{\basis}} = \pqty{i \text{th row of }P}\transpose = P\transpose \vb{e}_i,
+    \]
+    then we have
+    \[
+        \phi\pqty{\vb{b}_i, \vb{b}_j} = \bqty{\vb{b}_i}_{\tilde{\basis}}\transpose \conjugate{\bqty{\vb{b}_j}_{\tilde{\basis}}} = \vb{e}_i\transpose P P\hermitian \vb{e}_j = \kronecker_{i,j},
+    \]
+
+    So \(\basis\) is an orthonormal basis with respect to \(\phi\), and hence \(\bqty{\phi}_{\basis} = I_n\). Moreover, we have
+    \[
+        \psi\pqty{\vb{b}_i, \vb{b}_j} = \bqty{\vb{b}_i}_{\tilde{\basis}}\transpose A \conjugate{\bqty{\vb{b}_j}_{\tilde{\basis}}} = \vb{e}_i\transpose P A P\hermitian \vb{e}_j,
+    \]
+    and hence \(\bqty{\psi}_{\basis} = P A P\hermitian\) is diagonal.
+\end{proof}
+
+\begin{remark}
+    If \(\alpha, \beta \in \linearmap\pqty{V, W}\) and \(\gamma \in \linearmap\pqty{U, V}\) and \(\lambda \in \FF\), then we note
+    \begin{enumerate}[label=(\roman*)]
+        \item \(\adjoint{\pqty{\alpha + \lambda B}} = \adjoint{\alpha} + \conjugate{\lambda} \adjoint{B}\);
+        \item \(\adjoint{\pqty{\beta \circ \gamma}} = \adjoint{\gamma} \circ \adjoint{\beta}\);
+        \item in particular, if a linear map \(\alpha\) is an isomorphism, then \(\adjoint{\alpha}\) is also an isomorphism, and \(\adjoint{\pqty{\alpha\inverse}} = \pqty{\adjoint{\alpha}}\inverse\).
+    \end{enumerate}
+\end{remark}
+
+\subsection{Isometries on Inner Product Spaces}
+
+\begin{definition}[Isometry]
+    Let \(V\) and \(W\) be inner product spaces. A linear map \(\functiondomain{\alpha}{V}{W}\) is an \term{isometry} if it preserves the inner product, i.e.,
+    \[
+        \inner[W]{\alpha\pqty{\vb{v}_1}}{\alpha\pqty{\vb{v}_2}} = \inner[V]{\vb{v}_1}{\vb{v}_2}
+    \]
+    for all \(\vb{v}_1, \vb{v}_2 \in V\).
+\end{definition}
+
+\begin{remarks}
+    \begin{itemize}
+        \item By \autoref{prop:polarisation-identity} and \autoref{prop:polarisation-identity-hermitian-sesquilinear-forms} (Polarisation Identities), we see that \(\alpha\) is an isometry if and only if it preserves the length of vectors, i.e.,
+        \[
+            \norm[W]{\alpha\pqty{\vb{v}}} = \norm[V]{\vb{v}}
+        \]
+    
+        Thus every isometry is injective. Not every isometry is surjective (e.g. the inclusion map into a larger space).
+
+        \item If \(\alpha\) is an isometry, and \(E \subseteq V\) is orthonormal, then the image \(\alpha\pqty{E} \subseteq W\) is also orthonormal.
+    \end{itemize}
+\end{remarks}
+
+\begin{proposition}[Characterisation of Isometries using Adjoint Maps]
+    \label{prop:characterisation-of-isometries-using-adjoint-maps}%
+    Let \(V\) and \(W\) be inner product spaces. If \(\alpha \in \linearmap\pqty{V, W}\) is invertible, then it is an isometry if and only if \(\adjoint{\alpha} = \alpha\inverse\).
+\end{proposition}
+
+\begin{proof}
+    Note
+    \[
+        \inner[W]{\alpha\pqty{\vb{v}_1}}{\alpha\pqty{\vb{v}_2}} = \inner[V]{\vb{v}_1}{\adjoint{\alpha} \circ \alpha \pqty{\vb{v}_2}}
+    \]
+    
+    If \(\alpha \inverse = \adjoint{\alpha}\), then
+    \[
+        \inner[W]{\alpha\pqty{\vb{v}_1}}{\alpha\pqty{\vb{v}_2}} = \inner[V]{\vb{v}_1}{\alpha\inverse \circ \alpha \pqty{\vb{v}_2}} = \inner[V]{\vb{v}_1}{\vb{v}_2},
+    \]
+    so \(\alpha\) is an isometry.
+
+    If \(\alpha\) is an isometry, then
+    \[
+        \inner[V]{\vb{v}_1}{\adjoint{\alpha} \circ \alpha \pqty{\vb{v}_2}} = \inner[W]{\alpha\pqty{\vb{v}_1}}{\alpha\pqty{\vb{v}_2}} = \inner[V]{\vb{v}_1}{\vb{v}_2},
+    \]
+    so we have
+    \[
+        \inner[V]{\vb{v}_1}{\vb{v}_2 - \adjoint{\alpha} \circ \alpha \pqty{\vb{v}_2}} = 0
+    \]
+    for all \(\vb{v}_1, \vb{v}_2 \in V\). In particular, take \(\vb{v}_1 = \vb{v}_2 - \adjoint{\alpha} \circ \alpha \pqty{\vb{v}_2}\) for any fixed \(\vb{v}_2\), we have
+    \[
+        \vb{v}_2 - \adjoint{\alpha} \circ \alpha \pqty{\vb{v}_2} = \vb{0},
+    \]
+    so \(\adjoint{\alpha} \circ \alpha \vb{v}_2 = \vb{v}_2\). So \(\adjoint{\alpha} \circ \alpha = \identity_V\), and hence \(\adjoint{\alpha} = \alpha\inverse\).
+\end{proof}
+
+\begin{corollary}[Characterisation of Isometries using Matrix Representations]
+    \label{cor:characterisation-of-isometries-using-matrix-representations}%
+    Let \(V\) be a finite-dimensional inner product space, and let \(\alpha \in \linearmap\pqty{V, V}\). Then \(\alpha\) is an isometry if and only if for some orthonormal basis \(\basis\) for \(V\), \(\bqty{\alpha}_{\basis}^{\basis} \in \Or\pqty{n}\) (\(\FF = \RR\)) or \(\U\pqty{n}\) (\(\FF = \CC\)).
+\end{corollary}
+
+\begin{proof}
+    By \autoref{prop:characterisation-of-isometries-using-adjoint-maps}, \(\alpha\) is an isometry if and only if \(\alpha \circ \adjoint{\alpha} = \identity_V\), which holds (by taking matrices) if and only if
+    \[
+        I_n = \bqty{\alpha \circ \adjoint{\alpha}}_{\basis}^{\basis} = \bqty{\alpha}_{\basis}^{\basis} \bqty{\adjoint{\alpha}}_{\basis}^{\basis} = \bqty{\alpha}_{\basis}^{\basis} \pqty{\bqty{\alpha}_{\basis}^{\basis}}\hermitian,
+    \]
+    so \(\bqty{\alpha}_{\basis}^{\basis} \in \Or\pqty{n}\) (\(\FF = \RR\)) or \(\U\pqty{n}\) (\(\FF = \CC\)).
+\end{proof}
+
+\begin{definition}[Orthogonal/Unitary Maps]
+    Let \(V\) be a finite-dimensional inner product space. Define the \term{orthogonal group} \(\Or\pqty{V}\) (\(\FF = \RR\)) or \term{unitary group} \(\U\pqty{V}\) (\(\FF = \CC\)) to be the set of all isometries \(\functiondomain{\alpha}{V}{V}\), i.e.,
+    \[
+        \Or\pqty{V} \text{ or } \U\pqty{V} = \set{\alpha \in \linearmap\pqty{V, V}}{\alpha \text{ is an isometry}}.
+    \]
+\end{definition}
+
+\begin{remark}
+    Let \(V\) be a finite-dimensional inner product space, and let \(\dim V = n\) and \(\basis\) be an orthonormal basis for \(V\). Then \(\Or\pqty{V}\) (\(\FF = \RR\)) or \(\U\pqty{V}\) (\(\FF = \CC\)) is isomorphic to the orthogonal group \(\Or\pqty{n}\) (\(\FF = \RR\)) or the unitary group \(\U\pqty{n}\) (\(\FF = \CC\)) via the map
+    \[
+        \function{\phi}{\Or\pqty{V} \text{ or } \U\pqty{V}}{\Or\pqty{n} \text{ or } \U\pqty{n}}{\alpha}{\bqty{\alpha}_{\basis}^{\basis}}
+    \]
+\end{remark}
+
+\begin{theorem}[Spectral Theorem for Unitary Maps]
+    Let \(V\) be a finite-dimensional complex inner product space, and let \(\alpha \in \U\pqty{V}\) be unitary. Then \(V\) has an orthonormal basis consisting of eigenvectors of \(\alpha\), and all eigenvalues of \(\alpha\) have modulus \(1\).
+\end{theorem}
+
+\begin{example}
+    This is not true for isometries over \(\RR\). For example, taking a rotation matrix in \(\RR^2\)
+    \[
+        A = \pmqty{\cos \theta & -\sin \theta \\ \sin \theta & \cos \theta} \in \Or\pqty{2}
+    \]
+    where \(0 < \theta < \pi\), if there exists \(P \in \Or\pqty{2}\) such that \(P A P \transpose\) is diagonal, then \(A\) is diagonalisable (as \(P\inverse = P\transpose\)), then \(A\) would need to have real eigenvalues, but this is not the case as it has complex eigenvalues \(e^{i \theta}\) and \(e^{-i \theta}\). This was seen in \autoref{ex:real-matrices-non-triangularisability}.
+\end{example}
+
+\begin{lemma}[Unitary Maps have Eigenvalues of Modulus 1]
+    \label{lem:unitary-maps-have-eigenvalues-of-modulus-1}%
+    Let \(V\) be a finite-dimensional complex inner product space, and let \(\alpha \in \U\pqty{V}\) be unitary. Then all eigenvalues of \(\alpha\) have modulus \(1\).
+\end{lemma}
+
+\begin{proof}
+    Suppose \(\lambda \in \CC\) is an eigenvalue of \(\alpha\), and let \(\vb{0} \neq \vb{v} \in V_{\lambda}\) be a corresponding eigenvector. Then we have
+    \[
+        \norm{\vb{v}}^2 = \inner{\vb{v}}{\vb{v}} = \inner{\alpha\pqty{\vb{v}}}{\alpha\pqty{\vb{v}}} = \inner{\lambda \vb{v}}{\lambda \vb{v}} = \abs{\lambda}^2 \norm{\vb{v}}^2.
+    \]
+
+    Since \(\norm{\vb{v}}^2 > 0\), we have \(1 = \abs{\lambda}^2\), so \(\abs{\lambda} = 1\).
+\end{proof}
+
+\begin{lemma}[Orthogonality of Eigenvectors of Unitary Maps]
+    \label{lem:orthogonality-of-eigenvectors-of-unitary-maps}%
+    Let \(V\) be a finite-dimensional complex inner product space, and let \(\alpha \in \U\pqty{V}\) be unitary. For any eigenvalues \(\lambda \neq \mu\) in \(\CC\), \(\lambda\)-eigenvectors and \(\mu\)-eigenvectors are orthogonal, i.e., \(V_{\lambda} \subspace \rperp{\pqty{V_{\mu}}}\).
+\end{lemma}
+
+\begin{proof}
+    Suppose \(\vb{v} \in V_{\lambda}\) and \(\vb{w} \in V_{\mu}\). Then we have
+    \begin{align*}
+        \inner{\vb{v}}{\vb{w}} &= \inner{\alpha\pqty{\vb{v}}}{\alpha\pqty{\vb{w}}} \\
+        &= \inner{\lambda \vb{v}}{\mu \vb{w}} \\
+        &= \lambda \conjugate{\mu} \inner{\vb{v}}{\vb{w}} \\
+        &= \lambda \mu\inverse \inner{\vb{v}}{\vb{w}}.
+    \end{align*}
+
+    But \(\lambda \neq \mu\), so \(\lambda \mu\inverse \neq 1\). Hence, we have \(\inner{\vb{v}}{\vb{w}} = 0\).
+\end{proof}
+
+\begin{proof}[Sketch of \proofname]
+    \textbf{\textcolor{red}{See Example Sheet for a more general result (Normal Endomorphisms of Inner Product Spaces).}}
+
+    The proof is almost the same as for self-adjoint maps. We no longer need \autoref{lem:self-adjoint-maps-have-eigenvalues}. Instead of \autoref{lem:self-adjoint-maps-have-real-eigenvalues}, we use \autoref{lem:unitary-maps-have-eigenvalues-of-modulus-1}, and a result similar to \autoref{prop:orthogonality-of-eigenvectors-of-self-adjoint-maps} for unitary maps (which is \autoref{lem:orthogonality-of-eigenvectors-of-unitary-maps}). The rest of the proof is the same as for self-adjoint maps.
 \end{proof}
